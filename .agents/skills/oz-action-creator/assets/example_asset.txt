@@ -1,0 +1,21 @@
+name: Oz Workflow Template
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run_oz_task:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Oz Agent
+        uses: warpdotdev/oz-agent-action@v1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        with:
+          warp_api_key: ${{ secrets.WARP_API_KEY }}
+          prompt: |
+            You are an automation agent for this repository.
+            Perform the requested task and provide a concise summary.
